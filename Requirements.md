@@ -102,4 +102,4 @@
 
 ---
 
-← [[Home]] | [[Архитектура]] →
+← [[Home]] | [[[Architecture](https://github.com/elliansss/Bank-Service/wiki/Architecture)]] →
