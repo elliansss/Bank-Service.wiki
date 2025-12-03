@@ -143,4 +143,4 @@ public Set<UUID> getUsersForRule(UUID ruleId) {
 
 ---
 
-← [[Требования]] | [[API-Документация]] →
+← [[Requirements]] | [[API-Documentation]] →
