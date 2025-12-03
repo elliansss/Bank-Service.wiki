@@ -1,3 +1,4 @@
+
 # Развертывание системы
 
 ## Требования к окружению
@@ -22,18 +23,24 @@
 ```bash
 git clone https://github.com/elliansss/Bank-Service.git
 cd Bank-Service
+```
 
-Шаг 2: Сборка проекта
+### Шаг 2: Сборка проекта
+```bash
 # Сборка JAR-архива
 mvn clean package
 
 # Или без тестов
 mvn clean package -DskipTests
+```
 
 После сборки JAR файл будет доступен по пути:
+```
 target/bank-service-1.0.0.jar
+```
 
-Шаг 3: Запуск приложения
+### Шаг 3: Запуск приложения
+```bash
 # Базовый запуск
 java -jar target/bank-service-1.0.0.jar
 
@@ -42,8 +49,10 @@ java -jar target/bank-service-1.0.0.jar --spring.profiles.active=dev
 
 # С дополнительной памятью
 java -Xmx512m -Xms256m -jar target/bank-service-1.0.0.jar
+```
 
-Шаг 4: Проверка работоспособности
+### Шаг 4: Проверка работоспособности
+```bash
 # Проверка health-check
 curl http://localhost:8080/actuator/health
 
@@ -52,23 +61,29 @@ curl http://localhost:8080/management/info
 
 # Открытие Swagger UI в браузере
 open http://localhost:8080/swagger-ui.html
+```
 
-Конфигурация Spring Boot
-### Основные переменные окружения:
-- `SPRING_PROFILES_ACTIVE` - Активный профиль (по умолчанию: `default`)
-- `SERVER_PORT` - Порт приложения (по умолчанию: `8080`)
-- `DATASOURCE_TRANSACTION_URL` - URL БД транзакций (обязательно)
-- `DATASOURCE_TRANSACTION_USERNAME` - Пользователь БД транзакций (обязательно)
-- `DATASOURCE_TRANSACTION_PASSWORD` - Пароль БД транзакций (обязательно)
-- `DATASOURCE_RULES_URL` - URL БД правил (обязательно)
-- `DATASOURCE_RULES_USERNAME` - Пользователь БД правил (обязательно)
-- `DATASOURCE_RULES_PASSWORD` - Пароль БД правил (обязательно)
-- `TELEGRAM_BOT_TOKEN` - Токен Telegram бота (для бота)
-- `TELEGRAM_BOT_USERNAME` - Имя Telegram бота (по умолчанию: `BankRecommendationBot`)
-- `CACHE_TTL_MINUTES` - Время жизни кэша (по умолчанию: `5`)
-- `CACHE_MAX_SIZE` - Макс. размер кэша (по умолчанию: `1000`)
+## Конфигурация Spring Boot
 
-Пример файла .env
+### Основные переменные окружения
+
+| Переменная | Описание | Значение по умолчанию | Обязательно |
+|------------|----------|----------------------|-------------|
+| `SPRING_PROFILES_ACTIVE` | Активный профиль | `default` | Нет |
+| `SERVER_PORT` | Порт приложения | `8080` | Нет |
+| `DATASOURCE_TRANSACTION_URL` | URL БД транзакций | `jdbc:h2:file:./data/transaction` | Да |
+| `DATASOURCE_TRANSACTION_USERNAME` | Пользователь БД транзакций | `sa` | Да |
+| `DATASOURCE_TRANSACTION_PASSWORD` | Пароль БД транзакций | `password` | Да |
+| `DATASOURCE_RULES_URL` | URL БД правил | `jdbc:h2:file:./data/rules` | Да |
+| `DATASOURCE_RULES_USERNAME` | Пользователь БД правил | `sa` | Да |
+| `DATASOURCE_RULES_PASSWORD` | Пароль БД правил | `password` | Да |
+| `TELEGRAM_BOT_TOKEN` | Токен Telegram бота | - | Для бота |
+| `TELEGRAM_BOT_USERNAME` | Имя Telegram бота | `BankRecommendationBot` | Нет |
+| `CACHE_TTL_MINUTES` | Время жизни кэша | `5` | Нет |
+| `CACHE_MAX_SIZE` | Макс. размер кэша | `1000` | Нет |
+
+### Пример файла `.env`
+```bash
 # Database Configuration
 DATASOURCE_TRANSACTION_URL=jdbc:h2:file:./data/transaction
 DATASOURCE_TRANSACTION_USERNAME=sa
@@ -89,8 +104,10 @@ CACHE_MAX_SIZE=1000
 # Application
 SPRING_PROFILES_ACTIVE=dev
 SERVER_PORT=8080
+```
 
-Запуск с переменными окружения
+### Запуск с переменными окружения
+```bash
 # Linux/Mac
 export TELEGRAM_BOT_TOKEN="your_token"
 export SPRING_PROFILES_ACTIVE=prod
@@ -100,19 +117,28 @@ java -jar target/bank-service-1.0.0.jar
 $env:TELEGRAM_BOT_TOKEN="your_token"
 $env:SPRING_PROFILES_ACTIVE="prod"
 java -jar target/bank-service-1.0.0.jar
+```
 
-Развертывание с помощью Docker
-Шаг 1: Сборка Docker образа
+## Развертывание с помощью Docker
+
+### Шаг 1: Сборка Docker образа
+```bash
 # Сборка образа
 docker build -t bank-recommendation-service:1.0.0 .
-Шаг 2: Запуск контейнера
+```
+
+### Шаг 2: Запуск контейнера
+```bash
 docker run -d \
   --name bank-service \
   -p 8080:8080 \
   -e TELEGRAM_BOT_TOKEN="your_token" \
   -e SPRING_PROFILES_ACTIVE=prod \
   bank-recommendation-service:1.0.0
-Шаг 3: Проверка контейнера
+```
+
+### Шаг 3: Проверка контейнера
+```bash
 # Просмотр логов
 docker logs bank-service
 
@@ -121,10 +147,14 @@ docker ps | grep bank-service
 
 # Остановка контейнера
 docker stop bank-service
+```
 
-Продакшен развертывание
-Конфигурация для production
-1. База данных (PostgreSQL вместо H2)
+## Продакшен развертывание
+
+### Конфигурация для production
+
+#### 1. База данных (PostgreSQL вместо H2)
+```properties
 # application-production.properties
 spring.datasource.transaction.url=jdbc:postgresql://localhost:5432/transaction_db
 spring.datasource.transaction.username=transaction_user
@@ -133,18 +163,27 @@ spring.datasource.transaction.password=strong_password
 spring.datasource.rules.url=jdbc:postgresql://localhost:5432/rules_db
 spring.datasource.rules.username=rules_user
 spring.datasource.rules.password=strong_password
-2. Redis для распределенного кэша
+```
+
+#### 2. Redis для распределенного кэша
+```properties
 spring.cache.type=redis
 spring.redis.host=localhost
 spring.redis.port=6379
 spring.redis.password=redis_password
-Запуск в production
+```
+
+### Запуск в production
+```bash
 java -jar target/bank-service-1.0.0.jar \
   --spring.profiles.active=production \
   --server.port=8080
+```
 
-Мониторинг и логирование
-Health Checks
+## Мониторинг и логирование
+
+### Health Checks
+```bash
 # Проверка состояния приложения
 curl http://localhost:8080/actuator/health
 
@@ -153,19 +192,27 @@ curl http://localhost:8080/actuator/health/details
 
 # Информация о приложении
 curl http://localhost:8080/actuator/info
+```
 
-Метрики Prometheus
+### Метрики Prometheus
+```
 http://localhost:8080/actuator/prometheus
+```
 
-Логирование
+### Логирование
+```properties
 # Настройки логирования в application.properties
 logging.level.com.bank=INFO
 logging.level.org.springframework.web=DEBUG
 logging.file.name=logs/application.log
+```
 
-Устранение неполадок
-Распространенные проблемы
-Проблема 1: Не запускается приложение
+## Устранение неполадок
+
+### Распространенные проблемы
+
+#### Проблема 1: Не запускается приложение
+```bash
 # Проверка порта
 netstat -an | grep 8080
 
@@ -174,23 +221,34 @@ java -version
 
 # Просмотр логов
 tail -f logs/application.log
-Проблема 2: Ошибки подключения к БД
+```
+
+#### Проблема 2: Ошибки подключения к БД
+```bash
 # Проверка доступности БД
 telnet localhost 5432
 
 # Проверка учетных данных
 psql -h localhost -U transaction_user -d transaction_db
-Проблема 3: Telegram бот не работает
+```
+
+#### Проблема 3: Telegram бот не работает
+```bash
 # Проверка токена
 echo $TELEGRAM_BOT_TOKEN
 
 # Тестирование API Telegram
 curl https://api.telegram.org/bot{YOUR_TOKEN}/getMe
-Проблема 4: Недостаточно памяти
+```
+
+#### Проблема 4: Недостаточно памяти
+```bash
 # Увеличение памяти JVM
 java -Xmx1024m -Xms512m -jar target/bank-service-1.0.0.jar
+```
 
-Логи для отладки
+### Логи для отладки
+```bash
 # Просмотр логов приложения
 tail -f logs/application.log
 
@@ -199,35 +257,55 @@ grep -i error logs/application.log
 
 # Мониторинг запросов
 grep "GET /api/recommendations" logs/application.log
+```
 
-Обновление версии
-Шаг 1: Остановка текущей версии
+## Обновление версии
+
+### Шаг 1: Остановка текущей версии
+```bash
 # Найти PID процесса
 jps -l | grep bank-service
 
 # Остановить приложение
 kill -15 <PID>
-Шаг 2: Обновление кода
+```
+
+### Шаг 2: Обновление кода
+```bash
 git pull origin main
 mvn clean package
-Шаг 3: Запуск новой версии
-java -jar target/bank-service-1.0.0.jar
-Шаг 4: Проверка обновления
-curl http://localhost:8080/management/info | jq .version
+```
 
-Резервное копирование
-База данных правил
+### Шаг 3: Запуск новой версии
+```bash
+java -jar target/bank-service-1.0.0.jar
+```
+
+### Шаг 4: Проверка обновления
+```bash
+curl http://localhost:8080/management/info | jq .version
+```
+
+## Резервное копирование
+
+### База данных правил
+```bash
 # Экспорт данных
 pg_dump -h localhost -U rules_user rules_db > rules_backup_$(date +%Y%m%d).sql
 
 # Импорт данных
 psql -h localhost -U rules_user rules_db < rules_backup.sql
+```
 
-Конфигурация
+### Конфигурация
+```bash
 # Копирование конфигурационных файлов
 cp -r config/ backup/config_$(date +%Y%m%d)/
+```
 
-Полезные команды
+## Полезные команды
+
+```bash
 # Просмотр использования памяти
 jstat -gc <PID>
 
@@ -236,16 +314,16 @@ jmap -dump:live,format=b,file=heap.bin <PID>
 
 # Профилирование CPU
 jstack <PID>
+```
 
-Контакты для поддержки
+## Контакты для поддержки
+
 При возникновении проблем:
+1. Проверьте логи в `logs/application.log`
+2. Убедитесь в доступности всех зависимостей
+3. Проверьте конфигурацию переменных окружения
+4. Обратитесь к документации или создайте Issue в репозитории
 
-Проверьте логи в logs/application.log
+---
 
-Убедитесь в доступности всех зависимостей
-
-Проверьте конфигурацию переменных окружения
-
-Обратитесь к документации или создайте Issue в репозитории
-
-← [[API-Документация]] | [[Отслеживание-требований]] →
+← [[API-Documentation]] | [[Отслеживание-требований]] →
