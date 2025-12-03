@@ -326,4 +326,4 @@ jstack <PID>
 
 ---
 
-← [[API-Documentation]] | [[Отслеживание-требований]] →
+← [[API-Documentation]] | [[Requirements tracking]] →
