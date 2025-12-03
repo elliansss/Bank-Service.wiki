@@ -113,4 +113,4 @@ http://localhost:8080/swagger-ui.html
   "message": "Invalid UUID format",
   "path": "/api/recommendations/invalid-uuid"
 }
-← [[Архитектура]] | [[Развертывание]] →
+← [[Arhitecture]] | [[Deployment]] →
