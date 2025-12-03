@@ -2,56 +2,65 @@
 
 ## Общая информация
 
-Данная таблица связывает требования системы с задачами (Issues) в GitHub, обеспечивая прозрачность разработки.
-
-## Условные обозначения
-- ✅ - Требование реализовано
-- 🔄 - В процессе реализации  
-- ❌ - Не реализовано
-- #N - Номер Issue в GitHub
+Данная таблица связывает требования системы с задачами (Issues) в GitHub.
 
 ## Таблица отслеживания требований
 
 ### ТЗ-1: Базовые рекомендации
+**Issue:** [#1](https://github.com/elliansss/Bank-Service/issues/1) - ТЗ-1: Статические правила рекомендаций
 
-| ID требования | Название требования | Статус | Issue # |
-|---------------|---------------------|--------|---------|
-| US-1.1 | Правило "Invest 500" | ✅ | #1 |
-| US-1.2 | Правило "Top Saving" | ✅ | #2 |
-| US-1.3 | Правило "Простой кредит" | ✅ | #3 |
-| US-1.4 | API рекомендаций | ✅ | #4 |
-| NF-6 | Статические правила в коде | ✅ | #5 |
+| ID требования | Название требования | Статус | Ссылка на Issue |
+|---------------|---------------------|--------|-----------------|
+| US-1.1 | Правило "Invest 500" | ✅ | [#1](https://github.com/elliansss/Bank-Service/issues/1) |
+| US-1.2 | Правило "Top Saving" | ✅ | [#1](https://github.com/elliansss/Bank-Service/issues/1) |
+| US-1.3 | Правило "Простой кредит" | ✅ | [#1](https://github.com/elliansss/Bank-Service/issues/1) |
+| US-1.4 | API рекомендаций | ✅ | [#1](https://github.com/elliansss/Bank-Service/issues/1) |
+| NF-6 | Статические правила в коде | ✅ | [#1](https://github.com/elliansss/Bank-Service/issues/1) |
 
 ### ТЗ-2: Динамические правила
+**Issue:** [#2](https://github.com/elliansss/Bank-Service/issues/2) - ТЗ-2: Динамические правила с CRUD API и кэшированием
 
-| ID требования | Название требования | Статус | Issue # |
-|---------------|---------------------|--------|---------|
-| US-2.1 | Создание правил (POST) | ✅ | #6 |
-| US-2.2 | Просмотр правил (GET) | ✅ | #7 |
-| US-2.3 | Обновление правил (PUT) | ✅ | #8 |
-| US-2.4 | Удаление правил (DELETE) | ✅ | #9 |
-| US-2.5 | Кэширование результатов | ✅ | #10 |
-| US-2.6 | Инвалидация кэша | ✅ | #11 |
-| NF-1 | Производительность API | ✅ | #12 |
-| NF-2 | Нагрузка 1000 RPM | ✅ | #13 |
-| NF-3 | Оптимизация SQL | ✅ | #14 |
-| NF-4 | Эффективность кэша | ✅ | #15 |
+| ID требования | Название требования | Статус | Ссылка на Issue |
+|---------------|---------------------|--------|-----------------|
+| US-2.1 | Создание правил (POST) | ✅ | [#2](https://github.com/elliansss/Bank-Service/issues/2) |
+| US-2.2 | Просмотр правил (GET) | ✅ | [#2](https://github.com/elliansss/Bank-Service/issues/2) |
+| US-2.3 | Обновление правил (PUT) | ✅ | [#2](https://github.com/elliansss/Bank-Service/issues/2) |
+| US-2.4 | Удаление правил (DELETE) | ✅ | [#2](https://github.com/elliansss/Bank-Service/issues/2) |
+| US-2.5 | Кэширование результатов | ✅ | [#2](https://github.com/elliansss/Bank-Service/issues/2) |
+| US-2.6 | Инвалидация кэша | ✅ | [#2](https://github.com/elliansss/Bank-Service/issues/2) |
+| NF-1 | Производительность API | ✅ | [#2](https://github.com/elliansss/Bank-Service/issues/2) |
+| NF-2 | Нагрузка 1000 RPM | ✅ | [#2](https://github.com/elliansss/Bank-Service/issues/2) |
+| NF-3 | Оптимизация SQL | ✅ | [#2](https://github.com/elliansss/Bank-Service/issues/2) |
+| NF-4 | Эффективность кэша | ✅ | [#2](https://github.com/elliansss/Bank-Service/issues/2) |
 
 ### ТЗ-3: Расширенные функции
+**Issue:** [#3](https://github.com/elliansss/Bank-Service/issues/3) - ТЗ-3: Telegram Bot и мониторинг
 
-| ID требования | Название требования | Статус | Issue # |
-|---------------|---------------------|--------|---------|
-| US-3.1 | Telegram Bot | ✅ | #16 |
-| US-3.2 | Команда /recommend | ✅ | #17 |
-| US-3.3 | Статистика срабатываний | ✅ | #18 |
-| US-3.4 | API статистики | ✅ | #19 |
-| US-3.5 | Сброс кэша | ✅ | #20 |
-| US-3.6 | Информация о сервисе | ✅ | #21 |
-| NF-5 | Производительность бота | ✅ | #22 |
-| NF-7 | OpenAPI документация | ✅ | #23 |
-| NF-8 | Логирование | ✅ | #24 |
-| NF-9 | Переменные окружения | ✅ | #25 |
-| NF-10 | Покрытие тестами | ✅ | #26 |
+| ID требования | Название требования | Статус | Ссылка на Issue |
+|---------------|---------------------|--------|-----------------|
+| US-3.1 | Telegram Bot | ✅ | [#3](https://github.com/elliansss/Bank-Service/issues/3) |
+| US-3.2 | Команда /recommend | ✅ | [#3](https://github.com/elliansss/Bank-Service/issues/3) |
+| US-3.3 | Статистика срабатываний | ✅ | [#3](https://github.com/elliansss/Bank-Service/issues/3) |
+| US-3.4 | API статистики | ✅ | [#3](https://github.com/elliansss/Bank-Service/issues/3) |
+| US-3.5 | Сброс кэша | ✅ | [#3](https://github.com/elliansss/Bank-Service/issues/3) |
+| US-3.6 | Информация о сервисе | ✅ | [#3](https://github.com/elliansss/Bank-Service/issues/3) |
+| NF-5 | Производительность бота | ✅ | [#3](https://github.com/elliansss/Bank-Service/issues/3) |
+| NF-7 | OpenAPI документация | ✅ | [#3](https://github.com/elliansss/Bank-Service/issues/3) |
+| NF-8 | Логирование | ✅ | [#3](https://github.com/elliansss/Bank-Service/issues/3) |
+| NF-9 | Переменные окружения | ✅ | [#3](https://github.com/elliansss/Bank-Service/issues/3) |
+| NF-10 | Покрытие тестами | ✅ | [#3](https://github.com/elliansss/Bank-Service/issues/3) |
+
+## Статус реализации по ТЗ
+
+| Техническое задание | Всего требований | Реализовано | Issue # | Ссылка |
+|---------------------|------------------|-------------|---------|--------|
+| ТЗ-1 | 5 | 5 | #1 | [#1](https://github.com/elliansss/Bank-Service/issues/1) |
+| ТЗ-2 | 10 | 10 | #2 | [#2](https://github.com/elliansss/Bank-Service/issues/2) |
+| ТЗ-3 | 11 | 11 | #3 | [#3](https://github.com/elliansss/Bank-Service/issues/3) |
+| **Всего** | **26** | **26** | - | **100%** |
+
+## Примечание
+Каждое техническое задание (ТЗ) сгруппировано в одном Issue для удобства отслеживания. Все требования реализованы и готовы к проверке.
 
 ## Статус реализации по ТЗ
 
