@@ -259,4 +259,4 @@ curl -X GET "http://localhost:8080/rule/stats" \
 
 ---
 
-← [[Architecture]] | [[Развертывание]] →
+← [[Architecture]] | [[Deployment]] →
