@@ -19,7 +19,7 @@
 ## Документация
 - [[Requirements]] - User Stories и нефункциональные требования
 - [[Architecture]] - Диаграммы и описание системы
-- [[API-Документация]] - OpenAPI спецификация
+- [[API-Documentation]] - OpenAPI спецификация
 - [[Deployment]] - Инструкция по запуску
 - [[Requirements-Tracking]] - Статус реализации
 
